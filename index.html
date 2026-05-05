@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xもどき</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- auth screen -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-box">
+        <h1 class="logo">𝕏もどき</h1>
+
+        <div id="auth-tabs" class="tabs">
+          <button class="tab active" data-tab="login">ログイン</button>
+          <button class="tab" data-tab="register">新規登録</button>
+        </div>
+
+        <form id="auth-form">
+          <input type="email" id="email" placeholder="メールアドレス" required />
+          <input type="password" id="password" placeholder="パスワード（6文字以上）" required />
+          <button type="submit" id="auth-btn">ログイン</button>
+          <p id="auth-error" class="error-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- feed screen -->
+    <div id="feed-screen" class="screen hidden">
+      <header class="app-header">
+        <span class="logo-small">𝕏もどき</span>
+        <div class="header-right">
+          <span id="user-email-display" class="user-email"></span>
+          <button id="logout-btn">ログアウト</button>
+        </div>
+      </header>
+
+      <main class="feed-main">
+        <div class="post-box">
+          <textarea id="post-content" placeholder="いまどうしてる？" maxlength="280"></textarea>
+          <div class="post-footer">
+            <span id="char-count" class="char-count">280</span>
+            <button id="post-btn">投稿する</button>
+          </div>
+          <p id="post-error" class="error-msg"></p>
+        </div>
+
+        <div id="posts-list" class="posts-list">
+          <p class="loading-text">読み込み中...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

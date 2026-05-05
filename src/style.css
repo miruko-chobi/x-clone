@@ -1,0 +1,256 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #000;
+  color: #e7e9ea;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Auth ===== */
+.auth-box {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 40px;
+  background: #16181c;
+  border-radius: 16px;
+  border: 1px solid #2f3336;
+}
+
+.logo {
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 32px;
+  color: #fff;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #2f3336;
+  margin-bottom: 24px;
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #71767b;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.tab.active {
+  color: #fff;
+  border-bottom: 2px solid #1d9bf0;
+}
+
+#auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input[type="email"],
+input[type="password"] {
+  background: #000;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  color: #e7e9ea;
+  font-size: 15px;
+  padding: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #1d9bf0;
+}
+
+button[type="submit"],
+#post-btn,
+#logout-btn {
+  background: #1d9bf0;
+  border: none;
+  border-radius: 9999px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px;
+  transition: background 0.2s;
+}
+
+button:hover { background: #1a8cd8; }
+
+.error-msg {
+  color: #f4212e;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+/* ===== Feed ===== */
+.app-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #2f3336;
+  z-index: 10;
+}
+
+.logo-small {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  font-size: 13px;
+  color: #71767b;
+}
+
+#logout-btn {
+  font-size: 13px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid #2f3336;
+  color: #e7e9ea;
+}
+
+#logout-btn:hover { background: #16181c; }
+
+.feed-main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ===== Post box ===== */
+.post-box {
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: #16181c;
+}
+
+textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #e7e9ea;
+  font-size: 18px;
+  min-height: 80px;
+  outline: none;
+  resize: none;
+  line-height: 1.5;
+}
+
+textarea::placeholder { color: #536471; }
+
+.post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+  border-top: 1px solid #2f3336;
+  padding-top: 12px;
+}
+
+.char-count {
+  font-size: 14px;
+  color: #71767b;
+}
+
+.char-count.warn { color: #ffd400; }
+.char-count.danger { color: #f4212e; }
+
+#post-btn {
+  padding: 8px 20px;
+  font-size: 14px;
+}
+
+/* ===== Posts list ===== */
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.post-item {
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #16181c;
+  transition: background 0.15s;
+}
+
+.post-item:hover { background: #1c1f23; }
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.post-author {
+  font-weight: 700;
+  font-size: 14px;
+  color: #e7e9ea;
+}
+
+.post-time {
+  font-size: 13px;
+  color: #71767b;
+}
+
+.post-text {
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.loading-text {
+  text-align: center;
+  color: #71767b;
+  padding: 40px;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #71767b;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.delete-btn:hover {
+  color: #f4212e;
+  background: rgba(244, 33, 46, 0.1);
+}
